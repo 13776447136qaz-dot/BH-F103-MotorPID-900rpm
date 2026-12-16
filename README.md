@@ -20,9 +20,9 @@ User/
   Usart/bsp_usart.c/h   USART2 + FireWater 帧 + 命令缓冲
   Adc/bsp_adc.c/h       ADC1_IN13 母线电压采样
   Timer/bsp_ctrl_timer.c/h  TIM4 10ms 定时
-Project/RVMDK（uv5）/   Keil 工程（相对路径 ..\..\，勿移动层级）
-Doc/                    说明文件
-Libraries/              ST 标准外设库（见下方说明）
+Project/RVMDK（uv5）/   Keil 工程 BH-F103.uvprojx
+Doc/readme.txt          野火风格说明（引脚、程序描述、串口命令）
+keilkill.bat            清理 Keil 中间文件
 ```
 
 ## 引脚分配
@@ -40,9 +40,9 @@ Libraries/              ST 标准外设库（见下方说明）
 
 1. **AHI(7)、BHI(2) 现在直接挂在 +12V 上，必须割开后分别接到 PWM1 / PWM2**。否则两个上管常通，电机两端同为 12V 不转；下管一给 PWM 就是同桥直通，烧管。
 2. **DIS(8) 接的网络 EN 没有驱动源**，直接飞线到 GND 使能。
-3. 建议把 DEL(5) 接 10k 到 GND（死区设定），串在主回路的 1N4007 是 1A 规格，堵转容易超，可换成 SS34。
+3. 建议把 DEL(5) 接 10k 到 GND（死区设定）；串在主回路的 1N4007 是 1A 规格，堵转容易超，可换 SS34。
 
-驱动方式为**对角驱动**：PWMA 出波/PWMB 为低 → 正转（A 上管 + B 下管）；PWMB 出波/PWMA 为低 → 反转；两路都低 → 滑行；两路都高 → 能耗制动。
+驱动方式为**对角驱动**：PWMA 出波/PWMB 为低 → 正转（A 上管 + B 下管）；PWMB 出波/PWMA 为低 → 反转；两路都低 → 滑行；两路都高 → 能耗制动。代码已按此写好，改完线不用动代码。
 
 ## 串口命令（115200-8-N-1）
 
@@ -63,19 +63,20 @@ Libraries/              ST 标准外设库（见下方说明）
 - Define：`STM32F10X_MD, USE_STDPERIPH_DRIVER`
 - Include Paths：`Libraries\CMSIS`、`Libraries\FWlib\inc`、`User`、`User` 下六个子目录
 - Flash 算法：STM32F10x Med-density Flash 128，IROM 0x08000000/0x20000，IRAM 0x20000000/0x5000
-- 下载器：ST-Link（SWD），SWDIO=PA13、SWCLK=PA14、GND、3.3V
+- 下载器：ST-Link（SWD），SWDIO=PA13、SWCLK=PA14、GND、3.3V；Utilities 已选 ST-Link 并锁定 `STM32F10x_128`
 
-## 关于 Libraries
+## 打开工程
 
-本仓库暂未包含 ST 标准外设库（约 2 MB）。请从 ST 官方 **STM32F10x_StdPeriph_Lib_V3.5.0** 拷入 `Libraries/CMSIS`（含 core_cm3、stm32f10x.h、system_stm32f10x、startup）与 `Libraries/FWlib/{inc,src}`，目录结构与上表一致。
+双击 `Project/RVMDK（uv5）/BH-F103.uvprojx`，目录层级不能改（工程内用的是 `..\..\` 相对路径）。
+
+> 本仓库未包含 `Libraries/`（ST 标准外设库约 2MB，GitHub 接口传不上去）。请从 **STM32F10x_StdPeriph_Lib_V3.5.0** 把 `CMSIS/` 和 `FWlib/{inc,src}/` 拷入 `Libraries/`；或直接用本地压缩包里的完整工程（已含库）。
 
 ## 实测记录
 
-- Keil MDK AR M Compiler 编译：0 error / 0 warning，Code=12264 B、RO=268 B、RW=76 B、ZI=1140 B
+- Keil MDK ARMCC 编译：0 error / 0 warning，Code=12264 B、RO=268 B、RW=76 B、ZI=1140 B
 - ST-Link 下载：`Erase Done / Programming Done / Verify OK / Application running`
 
 ## 待办
 
+- [ ] 硬件改线后实测 900rpm，记录阶跃响应曲线、超调量、调节时间
 - [ ] 编码器线数 `ENCODER_PPR` 按实际电机校对（当前 11）
-- [ ] 硬件改造后重标 PID 参数
-- [ ] 阶跃响应曲线、超调量、调节时间记录入报告
