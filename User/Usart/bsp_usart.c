@@ -60,6 +60,7 @@ void USART_SendString(char *str)
 void USART_SendFloat(float f)
 {
     int32_t v;
+    char buf[16];
     u8 i = 0, neg = 0;
 
     if(f < 0) { neg = 1; f = -f; }
@@ -82,6 +83,7 @@ void USART_SendFloat(float f)
     USART_SendChar('.');
     USART_SendChar('0' + (v / 10) % 10);
     USART_SendChar('0' + v % 10);
+    (void)buf;
 }
 
 /* FireWater：ch0,ch1,...\n */

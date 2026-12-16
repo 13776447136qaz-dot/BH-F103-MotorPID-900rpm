@@ -8,7 +8,7 @@ void Encoder_Init(void)
     RCC_APB2PeriphClockCmd(ENCODER_GPIO_CLK, ENABLE);
     RCC_APB1PeriphClockCmd(ENCODER_TIM_CLK, ENABLE);
 
-    /* PA6、PA7 上拉输入（编码器多为开漏输出，必须内部上拉） */
+    /* PA6、PA7 上拉输入 */
     GPIO_InitStructure.GPIO_Pin   = ENCODER_CH1_PIN | ENCODER_CH2_PIN;
     GPIO_InitStructure.GPIO_Mode  = GPIO_Mode_IPU;
     GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;

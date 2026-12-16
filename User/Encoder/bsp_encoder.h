@@ -12,7 +12,7 @@
 #define ENCODER_CH2_PIN      GPIO_Pin_7      /* PA7 = TIM3_CH2 */
 
 /* 每转脉冲数：编码器线数，四倍频后 = PPR*4
-   请按实际电机参数修改（常见 11 线霍尔电机 PPR=11） */
+   请按你们电机实际参数修改（常见 11 线霍尔电机 PPR=11） */
 #define ENCODER_PPR          11
 #define ENCODER_MULT         4
 
