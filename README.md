@@ -12,17 +12,21 @@
 
 ```
 User/
-  main.c                主程序：命令解析 + 10ms 控制任务 + 上报
-  stm32f10x_it.c/h      TIM4 节拍中断、USART2 接收中断
-  Motor/bsp_motor.c/h   TIM2 双路 PWM，对角驱动
+  main.c                 主程序：命令解析 + 10ms 控制任务 + 上报
+  stm32f10x_conf.h       外设库头文件开关
+  stm32f10x_it.c/h       TIM4 节拍中断、USART2 接收中断
+  Motor/bsp_motor.c/h    TIM2 双路 PWM，对角驱动
   Encoder/bsp_encoder.c/h  TIM3 编码器接口模式，四倍频测速
-  Pid/bsp_pid.c/h       增量式 PID
-  Usart/bsp_usart.c/h   USART2 + FireWater 帧 + 命令缓冲
-  Adc/bsp_adc.c/h       ADC1_IN13 母线电压采样
+  Pid/bsp_pid.c/h        增量式 PID
+  Usart/bsp_usart.c/h    USART2 + FireWater 帧 + 命令缓冲
+  Adc/bsp_adc.c/h        ADC1_IN13 母线电压采样
   Timer/bsp_ctrl_timer.c/h  TIM4 10ms 定时
-Project/RVMDK（uv5）/   Keil 工程 BH-F103.uvprojx
-Doc/readme.txt          野火风格说明（引脚、程序描述、串口命令）
-keilkill.bat            清理 Keil 中间文件
+Libraries/
+  CMSIS/                 core_cm3.c/h、stm32f10x.h、system_stm32f10x.c/h、startup/*.s（8 个）
+  FWlib/inc, FWlib/src    ST 标准外设库 V3.5.0（各 23 个文件）
+Project/RVMDK（uv5）/    Keil 工程 BH-F103.uvprojx
+Doc/readme.txt           野火风格说明（引脚、程序描述、串口命令）
+keilkill.bat             清理 Keil 中间文件
 ```
 
 ## 引脚分配
@@ -38,7 +42,7 @@ keilkill.bat            清理 Keil 中间文件
 
 ## 硬件必改项（不改电机不会转）
 
-1. **AHI(7)、BHI(2) 现在直接挂在 +12V 上，必须割开后分别接到 PWM1 / PWM2**。否则两个上管常通，电机两端同为 12V 不转；下管一给 PWM 就是同桥直通，烧管。
+1. **AHI(7)、BHI(2) 现在直接挂在 +12V 上，必须削开后分别接到 PWM1 / PWM2**。否则两个上管常通，电机两端同为 12V 不转；下管一给 PWM 就是同桥直通，烧管。
 2. **DIS(8) 接的网络 EN 没有驱动源**，直接飞线到 GND 使能。
 3. 建议把 DEL(5) 接 10k 到 GND（死区设定）；串在主回路的 1N4007 是 1A 规格，堵转容易超，可换 SS34。
 
@@ -67,9 +71,9 @@ keilkill.bat            清理 Keil 中间文件
 
 ## 打开工程
 
-双击 `Project/RVMDK（uv5）/BH-F103.uvprojx`，目录层级不能改（工程内用的是 `..\..\` 相对路径）。
+clone 或下载本仓库，直接双击 `Project/RVMDK（uv5）/BH-F103.uvprojx` 即可编译，无需额外拷库；目录层级不能改（工程内用的是 `..\..\` 相对路径）。
 
-> 本仓库未包含 `Libraries/`（ST 标准外设库约 2MB，GitHub 接口传不上去）。请从 **STM32F10x_StdPeriph_Lib_V3.5.0** 把 `CMSIS/` 和 `FWlib/{inc,src}/` 拷入 `Libraries/`；或直接用本地压缩包里的完整工程（已含库）。
+`Libraries/` 为 ST 官方 **STM32F10x_StdPeriph_Lib V3.5.0** 的 CMSIS 与 FWlib 部分（共 59 个文件），已按本工程目录整理。
 
 ## 实测记录
 
