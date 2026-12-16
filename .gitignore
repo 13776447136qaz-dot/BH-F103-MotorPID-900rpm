@@ -1,0 +1,26 @@
+# Keil MDK build output
+Output/
+Listing/
+*.o
+*.d
+*.crf
+*.dep
+*.axf
+*.hex
+*.bin
+*.lnp
+*.sct
+*.htm
+*.map
+*.lst
+*.bak
+*.__i
+
+# Keil per-user GUI settings
+*.uvguix.*
+*.uvoptx
+JLinkLog.txt
+
+# System
+Thumbs.db
+.DS_Store
